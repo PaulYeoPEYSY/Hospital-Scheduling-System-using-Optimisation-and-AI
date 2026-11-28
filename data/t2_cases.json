@@ -1,0 +1,1118 @@
+[
+  {
+    "test_id": "TC01",
+    "req_id": "R04",
+    "test_type": "Functional",
+    "scenario": "View staff KPI totals for a nurse scheduled for six 7-hour morning shifts in the selected week.",
+    "expected_outcome": "Dashboard shows 42 rostered hours for the selected staff and week; values match the roster.",
+    "given": {
+      "staff_id": "S001",
+      "role": "nurse",
+      "shift_hours": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "weekly_limit": 42,
+      "week_start": "2026-12-07"
+    },
+    "expected_observation": {
+      "scheduled_hours": 42
+    }
+  },
+  {
+    "test_id": "TC02",
+    "req_id": "R04",
+    "test_type": "Validation",
+    "scenario": "Compare KPI hours for a staff member with a known roster containing two 7-hour morning shifts and one 11-hour night shift.",
+    "expected_outcome": "Displayed rostered hours total 25 and match the underlying shift assignments and configured shift durations.",
+    "given": {
+      "staff_id": "S001",
+      "shift_hours": [
+        7,
+        7,
+        11
+      ],
+      "week_start": "2026-12-07"
+    },
+    "expected_observation": {
+      "scheduled_hours": 25
+    }
+  },
+  {
+    "test_id": "TC03",
+    "req_id": "R04",
+    "test_type": "Edge",
+    "scenario": "View KPIs for a staff member with no rostered shifts in the selected period.",
+    "expected_outcome": "Hours and on-call count display as zero; dashboard remains usable.",
+    "given": {
+      "staff_id": "S001",
+      "shift_hours": [],
+      "on_call_dates": []
+    },
+    "expected_observation": {
+      "scheduled_hours": 0,
+      "on_call_count": 0
+    }
+  },
+  {
+    "test_id": "TC04",
+    "req_id": "R04",
+    "test_type": "Validation",
+    "scenario": "Display a nurse rostered exactly 42 hours in one week with the configured nurse weekly limit set to 42 hours.",
+    "expected_outcome": "KPI shows 42 of 42 rostered hours; no over-limit value is falsely reported.",
+    "given": {
+      "staff_id": "S001",
+      "shift_hours": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "weekly_limit": 42
+    },
+    "expected_observation": {
+      "scheduled_hours": 42,
+      "weekly_limit": 42,
+      "over_limit": false
+    }
+  },
+  {
+    "test_id": "TC05",
+    "req_id": "R04",
+    "test_type": "Negative",
+    "scenario": "Attempt to add a shift that would exceed the configured weekly limit for a nurse (42 hours in this test configuration).",
+    "expected_outcome": "The system prevents an invalid roster from being published or flags it for correction; the displayed KPI never silently treats it as compliant.",
+    "given": {
+      "staff_id": "S001",
+      "existing_hours": 42,
+      "attempted_shift_hours": 7,
+      "weekly_limit": 42
+    },
+    "expected_observation": {
+      "accepted": false
+    }
+  },
+  {
+    "test_id": "TC06",
+    "req_id": "R04",
+    "test_type": "Functional",
+    "scenario": "View staff member with two on-call duties recorded in the selected roster period.",
+    "expected_outcome": "KPI displays two on-call duties, consistent with the roster record.",
+    "given": {
+      "staff_id": "S001",
+      "on_call_dates": [
+        "2026-12-07",
+        "2026-12-10"
+      ]
+    },
+    "expected_observation": {
+      "on_call_count": 2
+    }
+  },
+  {
+    "test_id": "TC07",
+    "req_id": "R04",
+    "test_type": "Validation",
+    "scenario": "Change a draft staff assignment from an 11-hour night shift to a 7-hour morning shift, then reopen KPIs for the same period.",
+    "expected_outcome": "Scheduled-hours KPI changes by 4 hours to match the updated roster; on-call totals remain consistent.",
+    "given": {
+      "staff_id": "S001",
+      "original_shift_hours": 11,
+      "replacement_shift_hours": 7,
+      "draft": true
+    },
+    "expected_observation": {
+      "hours_change": -4
+    }
+  },
+  {
+    "test_id": "TC08",
+    "req_id": "R08",
+    "test_type": "Functional",
+    "scenario": "Generate a scheduling report for a selected published 7-day roster.",
+    "expected_outcome": "A weekly report for that roster period is produced and reflects the selected roster.",
+    "given": {
+      "roster_status": "published",
+      "start": "2026-12-07",
+      "end": "2026-12-13"
+    },
+    "expected_observation": {
+      "report_generated": true,
+      "period_days": 7
+    }
+  },
+  {
+    "test_id": "TC09",
+    "req_id": "R08",
+    "test_type": "Functional",
+    "scenario": "Generate a scheduling report for a selected published four-week roster.",
+    "expected_outcome": "A monthly/four-week scheduling report is produced for the selected roster horizon.",
+    "given": {
+      "roster_status": "published",
+      "start": "2026-12-07",
+      "end": "2027-01-03"
+    },
+    "expected_observation": {
+      "report_generated": true,
+      "period_days": 28
+    }
+  },
+  {
+    "test_id": "TC10",
+    "req_id": "R08",
+    "test_type": "Validation",
+    "scenario": "Use two published roster periods with different staff assignments and generate the report for only one.",
+    "expected_outcome": "Report includes assignments for the selected period, not records from the other period.",
+    "given": {
+      "selected_period": "2026-12-07/2026-12-13",
+      "other_period": "2026-12-14/2026-12-20"
+    },
+    "expected_observation": {
+      "selected_period_only": true
+    }
+  },
+  {
+    "test_id": "TC11",
+    "req_id": "R08",
+    "test_type": "Edge",
+    "scenario": "Generate a report for a selected period with no roster assignments.",
+    "expected_outcome": "Report displays no scheduling records or a clear empty-state message, rather than fabricated shifts.",
+    "given": {
+      "roster_assignments": [],
+      "start": "2026-12-07",
+      "end": "2026-12-13"
+    },
+    "expected_observation": {
+      "assignment_count": 0
+    }
+  },
+  {
+    "test_id": "TC12",
+    "req_id": "R08",
+    "test_type": "Validation",
+    "scenario": "Generate a report for a 7-day period where shifts exist on the first and last day.",
+    "expected_outcome": "Both boundary-day shifts are included; no out-of-period shifts appear.",
+    "given": {
+      "start": "2026-12-07",
+      "end": "2026-12-13",
+      "shift_dates": [
+        "2026-12-07",
+        "2026-12-13"
+      ]
+    },
+    "expected_observation": {
+      "includes_both_boundary_days": true,
+      "outside_period_count": 0
+    }
+  },
+  {
+    "test_id": "TC13",
+    "req_id": "R08",
+    "test_type": "Validation",
+    "scenario": "Compare the generated report with a known 7-day roster covering two wards and multiple staff.",
+    "expected_outcome": "Reported staff, ward and shift assignments match the roster for that period.",
+    "given": {
+      "staff_ids": [
+        "S001",
+        "S002"
+      ],
+      "wards": [
+        "ED",
+        "ICU"
+      ],
+      "report_period": "2026-12-07/2026-12-13"
+    },
+    "expected_observation": {
+      "matches_seed_roster": true
+    }
+  },
+  {
+    "test_id": "TC14",
+    "req_id": "R08",
+    "test_type": "Negative",
+    "scenario": "Request a report with an invalid date range (end before start), where the report interface accepts date ranges.",
+    "expected_outcome": "System rejects the invalid period with a clear validation message; it does not present a misleading report.",
+    "given": {
+      "start": "2026-12-13",
+      "end": "2026-12-07"
+    },
+    "expected_observation": {
+      "accepted": false
+    }
+  },
+  {
+    "test_id": "TC15",
+    "req_id": "R09",
+    "test_type": "Functional",
+    "scenario": "Admin records approved leave for a nurse covering a specific shift date.",
+    "expected_outcome": "Staff appears as unavailable on the relevant date in the availability list.",
+    "given": {
+      "staff_id": "S001",
+      "leave_start": "2026-12-10",
+      "leave_end": "2026-12-12",
+      "check_date": "2026-12-11"
+    },
+    "expected_observation": {
+      "unavailable_on_leave_date": true
+    }
+  },
+  {
+    "test_id": "TC16",
+    "req_id": "R09",
+    "test_type": "Functional",
+    "scenario": "Admin marks a staff member reserved for a specified shift period.",
+    "expected_outcome": "Staff is shown as reserved for that period, distinct from freely available staff.",
+    "given": {
+      "staff_id": "S002",
+      "reserved_date": "2026-12-11"
+    },
+    "expected_observation": {
+      "reserved_for_shift": true
+    }
+  },
+  {
+    "test_id": "TC17",
+    "req_id": "R09",
+    "test_type": "Validation",
+    "scenario": "Generate a roster covering a nurse’s approved leave date.",
+    "expected_outcome": "Nurse is not assigned to any shift on the approved leave date.",
+    "given": {
+      "staff_id": "S001",
+      "approved_leave": "2026-12-10/2026-12-12",
+      "roster_period": "2026-12-07/2026-12-13"
+    },
+    "expected_observation": {
+      "assigned_during_leave": false
+    }
+  },
+  {
+    "test_id": "TC18",
+    "req_id": "R09",
+    "test_type": "Validation",
+    "scenario": "View availability immediately before, during and after a dated leave period.",
+    "expected_outcome": "Staff is unavailable for the leave period, but the leave alone does not mark the staff unavailable outside it.",
+    "given": {
+      "staff_id": "S001",
+      "approved_leave": "2026-12-10/2026-12-12",
+      "check_dates": [
+        "2026-12-09",
+        "2026-12-11",
+        "2026-12-13"
+      ]
+    },
+    "expected_observation": {
+      "availability_pattern": [
+        true,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "test_id": "TC19",
+    "req_id": "R09",
+    "test_type": "Negative",
+    "scenario": "Attempt to record an unavailable period with an end date before its start date.",
+    "expected_outcome": "Invalid period is rejected with an explanatory error.",
+    "given": {
+      "start": "2026-12-12",
+      "end": "2026-12-10"
+    },
+    "expected_observation": {
+      "accepted": false
+    }
+  },
+  {
+    "test_id": "TC20",
+    "req_id": "R09",
+    "test_type": "Edge",
+    "scenario": "Display availability when no staff are reserved or unavailable for the requested period.",
+    "expected_outcome": "List displays an empty state or zero entries without errors.",
+    "given": {
+      "leave_records": [],
+      "reservations": []
+    },
+    "expected_observation": {
+      "unavailable_count": 0,
+      "reserved_count": 0
+    }
+  },
+  {
+    "test_id": "TC21",
+    "req_id": "R09",
+    "test_type": "Validation",
+    "scenario": "Record overlapping approved leave periods, cancel one, then check the overlapping dates.",
+    "expected_outcome": "Staff remains unavailable on dates still covered by the remaining approved leave record.",
+    "given": {
+      "staff_id": "S001",
+      "leave_periods": [
+        "2026-12-10/2026-12-12",
+        "2026-12-11/2026-12-14"
+      ],
+      "cancel_first": true,
+      "check_date": "2026-12-12"
+    },
+    "expected_observation": {
+      "unavailable_on_overlap_after_cancellation": true
+    }
+  },
+  {
+    "test_id": "TC22",
+    "req_id": "R10",
+    "test_type": "Functional",
+    "scenario": "Open the cross-ward availability view while Ward B has three available staff in the selected shift.",
+    "expected_outcome": "View shows the three eligible, available Ward B staff for that shift.",
+    "given": {
+      "target_ward": "ED",
+      "source_ward": "Ward B",
+      "candidate_ids": [
+        "S021",
+        "S022",
+        "S023"
+      ],
+      "all_eligible": true
+    },
+    "expected_observation": {
+      "eligible_staff_ids": [
+        "S021",
+        "S022",
+        "S023"
+      ]
+    }
+  },
+  {
+    "test_id": "TC23",
+    "req_id": "R10",
+    "test_type": "Validation",
+    "scenario": "Select a shift during which a Ward B nurse is on approved leave.",
+    "expected_outcome": "Nurse is not shown as available for cross-ward duty on the affected shift.",
+    "given": {
+      "candidate_id": "S021",
+      "source_ward": "Ward B",
+      "approved_leave_on_requested_shift": true
+    },
+    "expected_observation": {
+      "leave_staff_eligible": false
+    }
+  },
+  {
+    "test_id": "TC24",
+    "req_id": "R10",
+    "test_type": "Validation",
+    "scenario": "Filter a cross-ward view for ICU-qualified nurses while other available nurses lack the required qualification.",
+    "expected_outcome": "Only staff satisfying the selected ICU qualification requirement appear as suitable.",
+    "given": {
+      "target_ward": "ICU",
+      "required_qualification": "ICU",
+      "mix_of_qualified_and_unqualified": true
+    },
+    "expected_observation": {
+      "only_icu_qualified": true
+    }
+  },
+  {
+    "test_id": "TC25",
+    "req_id": "R10",
+    "test_type": "Validation",
+    "scenario": "View cross-ward availability for a nurse whose additional assignment would breach their configured weekly-hours limit.",
+    "expected_outcome": "Nurse is not presented as eligible for an additional shift that breaches the configured rule.",
+    "given": {
+      "staff_id": "S021",
+      "weekly_hours": 42,
+      "additional_hours": 7,
+      "weekly_limit": 42
+    },
+    "expected_observation": {
+      "over_limit_staff_eligible": false
+    }
+  },
+  {
+    "test_id": "TC26",
+    "req_id": "R10",
+    "test_type": "Edge",
+    "scenario": "Request available staff for a shift with no eligible staff in other wards.",
+    "expected_outcome": "View clearly indicates that no suitable staff are available.",
+    "given": {
+      "eligible_candidates": [],
+      "requested_shift": "2026-12-11/Pagi"
+    },
+    "expected_observation": {
+      "eligible_staff_ids": []
+    }
+  },
+  {
+    "test_id": "TC27",
+    "req_id": "R10",
+    "test_type": "Functional",
+    "scenario": "Select Ward B in the cross-ward availability view with staff in Wards A, B and C.",
+    "expected_outcome": "Ward-filtered results show the relevant Ward B entries, without unrelated wards.",
+    "given": {
+      "source_ward_filter": "Ward B",
+      "source_wards": [
+        "Ward A",
+        "Ward B",
+        "Ward C"
+      ]
+    },
+    "expected_observation": {
+      "only_selected_ward": true
+    }
+  },
+  {
+    "test_id": "TC28",
+    "req_id": "R10",
+    "test_type": "Validation",
+    "scenario": "Check whether transferring the last required qualified nurse from Ward B would take Ward B below its minimum shift coverage.",
+    "expected_outcome": "Staff is not shown as available for reassignment if removal would violate Ward B minimum coverage.",
+    "given": {
+      "source_ward": "Ward B",
+      "qualified_assigned": 4,
+      "minimum_required": 4,
+      "requested_transfer_count": 1
+    },
+    "expected_observation": {
+      "last_required_nurse_eligible": false
+    }
+  },
+  {
+    "test_id": "TC29",
+    "req_id": "R10",
+    "test_type": "Validation",
+    "scenario": "Assign a previously available nurse to a conflicting shift, then refresh the cross-ward view.",
+    "expected_outcome": "Nurse no longer appears available for the same overlapping shift.",
+    "given": {
+      "candidate_id": "S021",
+      "existing_conflicting_shift": true
+    },
+    "expected_observation": {
+      "newly_assigned_staff_eligible": false
+    }
+  },
+  {
+    "test_id": "TC30",
+    "req_id": "R18",
+    "test_type": "Functional",
+    "scenario": "Open workload graph for a nurse with three configured 7-hour morning shifts in a selected week.",
+    "expected_outcome": "Graph represents 21 rostered hours for the correct nurse and period.",
+    "given": {
+      "staff_id": "S001",
+      "shift_hours": [
+        7,
+        7,
+        7
+      ],
+      "period": "2026-12-07/2026-12-13"
+    },
+    "expected_observation": {
+      "graphed_hours": 21
+    }
+  },
+  {
+    "test_id": "TC31",
+    "req_id": "R18",
+    "test_type": "Validation",
+    "scenario": "Display utilisation for 21 scheduled hours against a configured 42-hour weekly capacity.",
+    "expected_outcome": "Graph shows 50% utilisation if percentage utilisation is implemented; source hours remain 21.",
+    "given": {
+      "staff_id": "S001",
+      "scheduled_hours": 21,
+      "capacity_hours": 42
+    },
+    "expected_observation": {
+      "graphed_hours": 21,
+      "utilisation_pct": 50.0
+    }
+  },
+  {
+    "test_id": "TC32",
+    "req_id": "R18",
+    "test_type": "Edge",
+    "scenario": "Open workload graph for a staff member with no shifts in the selected period.",
+    "expected_outcome": "Graph indicates 0 scheduled hours or a clear no-data display without errors.",
+    "given": {
+      "staff_id": "S001",
+      "shift_hours": []
+    },
+    "expected_observation": {
+      "graphed_hours": 0
+    }
+  },
+  {
+    "test_id": "TC33",
+    "req_id": "R18",
+    "test_type": "Validation",
+    "scenario": "Display a 42-hour weekly workload against a configured nurse capacity of 42 hours.",
+    "expected_outcome": "Graph reflects the full capacity (100% if a percentage scale is used).",
+    "given": {
+      "staff_id": "S001",
+      "scheduled_hours": 42,
+      "capacity_hours": 42
+    },
+    "expected_observation": {
+      "graphed_hours": 42,
+      "utilisation_pct": 100.0
+    }
+  },
+  {
+    "test_id": "TC34",
+    "req_id": "R18",
+    "test_type": "Negative",
+    "scenario": "Inspect a previously imported/recorded workload of 49 hours with a configured 42-hour capacity.",
+    "expected_outcome": "Graph faithfully represents the out-of-limit workload rather than truncating it at 42; rule breach is not concealed.",
+    "given": {
+      "staff_id": "S001",
+      "imported_scheduled_hours": 49,
+      "capacity_hours": 42
+    },
+    "expected_observation": {
+      "graphed_hours": 49
+    }
+  },
+  {
+    "test_id": "TC35",
+    "req_id": "R18",
+    "test_type": "Functional",
+    "scenario": "Change workload graph filter from one staff member to another with different rostered hours.",
+    "expected_outcome": "Chart changes to the selected staff member’s data.",
+    "given": {
+      "staff_hours": {
+        "S001": 7,
+        "S002": 21
+      },
+      "filter_staff_ids": [
+        "S001",
+        "S002"
+      ]
+    },
+    "expected_observation": {
+      "staff_filter_changes_data": true
+    }
+  },
+  {
+    "test_id": "TC36",
+    "req_id": "R18",
+    "test_type": "Functional",
+    "scenario": "Change workload graph period from one week to another with different assigned shifts.",
+    "expected_outcome": "Chart shows the selected period only and uses the correct totals.",
+    "given": {
+      "week_hours": {
+        "2026-12-07": 7,
+        "2026-12-14": 21
+      }
+    },
+    "expected_observation": {
+      "period_filter_changes_data": true
+    }
+  },
+  {
+    "test_id": "TC37",
+    "req_id": "R18",
+    "test_type": "Validation",
+    "scenario": "Remove one 7-hour shift from a 28-hour draft roster and refresh the workload graph.",
+    "expected_outcome": "Graph updates from 28 to 21 scheduled hours to match the changed roster.",
+    "given": {
+      "staff_id": "S001",
+      "original_hours": 28,
+      "removed_shift_hours": 7
+    },
+    "expected_observation": {
+      "hours_before": 28,
+      "hours_after": 21
+    }
+  },
+  {
+    "test_id": "TC38",
+    "req_id": "R19",
+    "test_type": "Functional",
+    "scenario": "Open ward resource visualisation for a shift with six scheduled nurses and two scheduled doctors.",
+    "expected_outcome": "Ward view shows six nurses and two doctors for the selected ward and shift.",
+    "given": {
+      "ward": "ED",
+      "shift": "2026-12-11/Pagi",
+      "nurses": 6,
+      "doctors": 2
+    },
+    "expected_observation": {
+      "nurses": 6,
+      "doctors": 2
+    }
+  },
+  {
+    "test_id": "TC39",
+    "req_id": "R19",
+    "test_type": "Validation",
+    "scenario": "Compare a ward view against a known roster with eight assigned staff and a required minimum of ten.",
+    "expected_outcome": "Ward staffing display shows eight assigned against ten required and an identifiable shortage of two if shortage indicators are implemented.",
+    "given": {
+      "ward": "ED",
+      "assigned": 8,
+      "required": 10
+    },
+    "expected_observation": {
+      "assigned_count": 8,
+      "required_count": 10
+    }
+  },
+  {
+    "test_id": "TC40",
+    "req_id": "R19",
+    "test_type": "Validation",
+    "scenario": "Open a ward view with ten assigned qualified staff against a requirement of ten for the selected shift.",
+    "expected_outcome": "Displayed counts reflect ten assigned and ten required; no staffing shortfall is shown.",
+    "given": {
+      "ward": "ED",
+      "assigned": 10,
+      "required": 10
+    },
+    "expected_observation": {
+      "assigned_count": 10,
+      "required_count": 10,
+      "shortage": 0
+    }
+  },
+  {
+    "test_id": "TC41",
+    "req_id": "R19",
+    "test_type": "Validation",
+    "scenario": "Open a ward view with twelve assigned staff against a requirement of ten for the selected shift.",
+    "expected_outcome": "Displayed counts accurately show twelve assigned and ten required; surplus is two if displayed.",
+    "given": {
+      "ward": "ED",
+      "assigned": 12,
+      "required": 10
+    },
+    "expected_observation": {
+      "assigned_count": 12,
+      "required_count": 10
+    }
+  },
+  {
+    "test_id": "TC42",
+    "req_id": "R19",
+    "test_type": "Functional",
+    "scenario": "Switch the visualisation filter from ED to ICU for a period with different staffing values.",
+    "expected_outcome": "Ward visualisation updates to ICU data instead of retaining ED counts.",
+    "given": {
+      "wards": [
+        "ED",
+        "ICU"
+      ],
+      "different_staff_counts": true
+    },
+    "expected_observation": {
+      "ward_filter_changes_data": true
+    }
+  },
+  {
+    "test_id": "TC43",
+    "req_id": "R19",
+    "test_type": "Edge",
+    "scenario": "Open a ward resource view for a shift with no assigned staff.",
+    "expected_outcome": "View shows zero assigned or a clear empty state without crashing.",
+    "given": {
+      "ward": "ED",
+      "assigned": 0
+    },
+    "expected_observation": {
+      "assigned_count": 0
+    }
+  },
+  {
+    "test_id": "TC44",
+    "req_id": "R19",
+    "test_type": "Validation",
+    "scenario": "Change two staff assignments from Ward A to Ward B in a draft roster for a specific shift and refresh both ward views.",
+    "expected_outcome": "For that shift, Ward A count decreases by two and Ward B increases by two, matching the edited roster.",
+    "given": {
+      "source_ward": "Ward A",
+      "target_ward": "Ward B",
+      "staff_count_to_transfer": 2,
+      "draft": true
+    },
+    "expected_observation": {
+      "ward_a_count_change": -2,
+      "ward_b_count_change": 2
+    }
+  },
+  {
+    "test_id": "TC45",
+    "req_id": "R19",
+    "test_type": "Validation",
+    "scenario": "Compare ward visualisations with a known test roster containing assigned and unavailable staff.",
+    "expected_outcome": "Assigned staff totals match the selected roster and unavailable staff are not counted as assigned to the shift.",
+    "given": {
+      "ward": "ED",
+      "includes_unavailable_staff": true,
+      "assigned_and_unavailable_distinct": true
+    },
+    "expected_observation": {
+      "matches_seed_roster": true
+    }
+  },
+  {
+    "test_id": "TC46",
+    "req_id": "R04",
+    "test_type": "Edge",
+    "scenario": "View a 42-hour nurse roster split across the last day of one week and the first day of the next.",
+    "expected_outcome": "Each week's KPI includes only its own shifts; hours are not double-counted at the period boundary.",
+    "given": {
+      "staff_id": "S001",
+      "shift_dates": [
+        "2026-12-13",
+        "2026-12-14"
+      ],
+      "total_hours": 42
+    },
+    "expected_observation": {
+      "no_double_count_across_weeks": true
+    }
+  },
+  {
+    "test_id": "TC47",
+    "req_id": "R04",
+    "test_type": "Negative",
+    "scenario": "Request staff KPIs using a staff ID that does not exist.",
+    "expected_outcome": "A clear staff-not-found or no-record message is shown; no other staff member's KPIs are substituted.",
+    "given": {
+      "staff_id": "NOT_A_REAL_STAFF"
+    },
+    "expected_observation": {
+      "found": false
+    }
+  },
+  {
+    "test_id": "TC48",
+    "req_id": "R04",
+    "test_type": "Edge",
+    "scenario": "View an 11-hour night shift crossing midnight at the end of the selected week.",
+    "expected_outcome": "The same shift is counted once according to the roster's configured period convention; hours are not duplicated.",
+    "given": {
+      "staff_id": "S001",
+      "night_shift_start": "2026-12-13T21:00",
+      "night_shift_end": "2026-12-14T08:00"
+    },
+    "expected_observation": {
+      "night_shift_counted_once": true
+    }
+  },
+  {
+    "test_id": "TC49",
+    "req_id": "R04",
+    "test_type": "Negative",
+    "scenario": "Try to enter a negative on-call duty count or negative working hours through an available staff/roster input.",
+    "expected_outcome": "Invalid negative values are rejected; displayed KPIs do not become negative.",
+    "given": {
+      "invalid_input": {
+        "on_call_count": -1,
+        "worked_hours": -7
+      }
+    },
+    "expected_observation": {
+      "accepted": false
+    }
+  },
+  {
+    "test_id": "TC50",
+    "req_id": "R08",
+    "test_type": "Edge",
+    "scenario": "Generate a weekly report for a roster period spanning December and January.",
+    "expected_outcome": "The report includes the correct seven-day period across the year boundary without losing assignments.",
+    "given": {
+      "start": "2026-12-28",
+      "end": "2027-01-03"
+    },
+    "expected_observation": {
+      "report_generated": true,
+      "includes_year_boundary": true
+    }
+  },
+  {
+    "test_id": "TC51",
+    "req_id": "R08",
+    "test_type": "Negative",
+    "scenario": "Request a report for a roster period that does not exist.",
+    "expected_outcome": "The system reports that no matching roster/report is available and does not invent data.",
+    "given": {
+      "period": "2027-06-01/2027-06-07",
+      "roster_exists": false
+    },
+    "expected_observation": {
+      "report_found": false
+    }
+  },
+  {
+    "test_id": "TC52",
+    "req_id": "R08",
+    "test_type": "Edge",
+    "scenario": "Generate a four-week scheduling report that includes February 29 in a leap year.",
+    "expected_outcome": "The report includes shifts on February 29 and covers the full selected four-week roster period.",
+    "given": {
+      "start": "2028-02-12",
+      "end": "2028-03-10"
+    },
+    "expected_observation": {
+      "includes_feb_29": true,
+      "period_days": 28
+    }
+  },
+  {
+    "test_id": "TC53",
+    "req_id": "R08",
+    "test_type": "Negative",
+    "scenario": "Attempt to generate a scheduling report without selecting a required roster or reporting period.",
+    "expected_outcome": "The application requests a valid selection or displays an appropriate error instead of producing an unrelated report.",
+    "given": {
+      "selected_period": null
+    },
+    "expected_observation": {
+      "accepted": false
+    }
+  },
+  {
+    "test_id": "TC54",
+    "req_id": "R09",
+    "test_type": "Edge",
+    "scenario": "Record a one-day approved leave period where start and end dates are identical.",
+    "expected_outcome": "Staff is unavailable for that one date only, and available on adjacent dates if no other restriction applies.",
+    "given": {
+      "staff_id": "S001",
+      "leave_start": "2026-12-10",
+      "leave_end": "2026-12-10"
+    },
+    "expected_observation": {
+      "unavailable_on_leave_date": true,
+      "available_on_adjacent_dates": true
+    }
+  },
+  {
+    "test_id": "TC55",
+    "req_id": "R09",
+    "test_type": "Negative",
+    "scenario": "Attempt to save an unavailability record for a staff ID that is not registered.",
+    "expected_outcome": "The entry is rejected or requires selection of a valid registered staff member; no orphaned unavailable record is created.",
+    "given": {
+      "staff_id": "UNKNOWN",
+      "leave_start": "2026-12-10",
+      "leave_end": "2026-12-12"
+    },
+    "expected_observation": {
+      "accepted": false
+    }
+  },
+  {
+    "test_id": "TC56",
+    "req_id": "R09",
+    "test_type": "Edge",
+    "scenario": "Record leave ending on one date and another leave period starting the following date.",
+    "expected_outcome": "The unavailability view reflects both periods accurately, with no unintended gap or extra unavailable date.",
+    "given": {
+      "staff_id": "S001",
+      "leave_periods": [
+        "2026-12-10/2026-12-12",
+        "2026-12-13/2026-12-15"
+      ]
+    },
+    "expected_observation": {
+      "both_leave_periods_recorded": true,
+      "extra_unavailable_dates": 0
+    }
+  },
+  {
+    "test_id": "TC57",
+    "req_id": "R09",
+    "test_type": "Negative",
+    "scenario": "Attempt to publish a roster that assigns a staff member during an approved leave period.",
+    "expected_outcome": "Publication is blocked or the conflicting assignment is removed by re-optimisation; approved-leave staff are not published as assigned.",
+    "given": {
+      "staff_id": "S001",
+      "approved_leave": "2026-12-11",
+      "attempted_published_shift": "2026-12-11/Pagi"
+    },
+    "expected_observation": {
+      "published_with_leave_conflict": false
+    }
+  },
+  {
+    "test_id": "TC58",
+    "req_id": "R10",
+    "test_type": "Edge",
+    "scenario": "Check cross-ward availability for a staff member whose previous shift ends exactly at the configurable minimum rest boundary.",
+    "expected_outcome": "Eligibility matches the configured minimum rest requirement, including the exact boundary.",
+    "given": {
+      "staff_id": "S001",
+      "previous_shift_end": "2026-12-11T08:00",
+      "requested_start": "2026-12-11T19:00",
+      "minimum_rest_hours": 11
+    },
+    "expected_observation": {
+      "respects_min_rest_at_boundary": true
+    }
+  },
+  {
+    "test_id": "TC59",
+    "req_id": "R10",
+    "test_type": "Negative",
+    "scenario": "Select an invalid/nonexistent target ward in the cross-ward availability interface, if direct ward selection is supported.",
+    "expected_outcome": "The system rejects the unknown ward and does not display unrelated staff.",
+    "given": {
+      "target_ward": "NONEXISTENT_WARD"
+    },
+    "expected_observation": {
+      "accepted": false
+    }
+  },
+  {
+    "test_id": "TC60",
+    "req_id": "R10",
+    "test_type": "Edge",
+    "scenario": "Check a nurse assigned to a shift that ends at the requested shift's start time.",
+    "expected_outcome": "The nurse is only shown as eligible when the configured rest and other scheduling constraints are satisfied.",
+    "given": {
+      "staff_id": "S001",
+      "previous_shift_end": "2026-12-11T14:00",
+      "requested_start": "2026-12-11T14:00",
+      "minimum_rest_hours": 11
+    },
+    "expected_observation": {
+      "respects_min_rest": true
+    }
+  },
+  {
+    "test_id": "TC61",
+    "req_id": "R10",
+    "test_type": "Negative",
+    "scenario": "Check staff already reserved for the requested shift in another ward.",
+    "expected_outcome": "Reserved staff are not misleadingly shown as freely available for a conflicting assignment.",
+    "given": {
+      "staff_id": "S001",
+      "reserved_for_requested_shift": true
+    },
+    "expected_observation": {
+      "reserved_staff_eligible": false
+    }
+  },
+  {
+    "test_id": "TC62",
+    "req_id": "R18",
+    "test_type": "Edge",
+    "scenario": "Select a 7-day graph period that straddles two months.",
+    "expected_outcome": "The workload graph counts only the selected seven-day window, including its start and end days.",
+    "given": {
+      "period_start": "2026-11-28",
+      "period_end": "2026-12-04"
+    },
+    "expected_observation": {
+      "period_days": 7,
+      "cross_month_values_correct": true
+    }
+  },
+  {
+    "test_id": "TC63",
+    "req_id": "R18",
+    "test_type": "Negative",
+    "scenario": "Apply an invalid reporting date range to the graph, if custom start and end dates are supported.",
+    "expected_outcome": "The invalid range is rejected or a clear validation message appears; no misleading graph is displayed.",
+    "given": {
+      "period_start": "2026-12-13",
+      "period_end": "2026-12-07"
+    },
+    "expected_observation": {
+      "accepted": false
+    }
+  },
+  {
+    "test_id": "TC64",
+    "req_id": "R18",
+    "test_type": "Edge",
+    "scenario": "View graph data where scheduled hours are exactly 0 with a configured positive capacity.",
+    "expected_outcome": "Graph shows zero workload and 0% utilisation without dividing by zero or dropping the staff member.",
+    "given": {
+      "scheduled_hours": 0,
+      "capacity_hours": 42
+    },
+    "expected_observation": {
+      "graphed_hours": 0,
+      "utilisation_pct": 0.0
+    }
+  },
+  {
+    "test_id": "TC65",
+    "req_id": "R18",
+    "test_type": "Negative",
+    "scenario": "Request a staff workload graph for a nonexistent or inaccessible staff record.",
+    "expected_outcome": "The system shows a suitable error/empty state, not another person's chart.",
+    "given": {
+      "staff_id": "UNKNOWN"
+    },
+    "expected_observation": {
+      "found": false
+    }
+  },
+  {
+    "test_id": "TC66",
+    "req_id": "R19",
+    "test_type": "Edge",
+    "scenario": "View a ward with exactly one required qualified staff member and exactly one assigned.",
+    "expected_outcome": "The resource view reports coverage as sufficient, not a shortage or surplus.",
+    "given": {
+      "ward": "ICU",
+      "assigned": 1,
+      "required": 1
+    },
+    "expected_observation": {
+      "assigned_count": 1,
+      "required_count": 1,
+      "shortage": 0
+    }
+  },
+  {
+    "test_id": "TC67",
+    "req_id": "R19",
+    "test_type": "Negative",
+    "scenario": "Request a resource visualisation for a nonexistent ward.",
+    "expected_outcome": "An invalid ward is rejected or clearly reported as unavailable; unrelated ward data is not displayed.",
+    "given": {
+      "ward": "NONEXISTENT_WARD"
+    },
+    "expected_observation": {
+      "found": false
+    }
+  },
+  {
+    "test_id": "TC68",
+    "req_id": "R19",
+    "test_type": "Edge",
+    "scenario": "View the same ward immediately before and after a shift boundary when staffing levels change.",
+    "expected_outcome": "The ward view shows the correct staffing count and requirement for each selected shift, without mixing them.",
+    "given": {
+      "ward": "ED",
+      "shift_before_end": "2026-12-11T14:00",
+      "shift_after_start": "2026-12-11T14:00"
+    },
+    "expected_observation": {
+      "correct_shift_boundary_counts": true
+    }
+  },
+  {
+    "test_id": "TC69",
+    "req_id": "R19",
+    "test_type": "Negative",
+    "scenario": "Try filtering a resource view to a date range where no roster exists.",
+    "expected_outcome": "The view indicates missing/no roster data rather than inventing staffing, shortages or availability.",
+    "given": {
+      "ward": "ED",
+      "roster_exists": false,
+      "start": "2027-06-01",
+      "end": "2027-06-07"
+    },
+    "expected_observation": {
+      "roster_found": false
+    }
+  }
+]
