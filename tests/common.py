@@ -1,4 +1,4 @@
-"""Shared black-box result assertions (no JSON dataset or business logic)."""
+"""Shared black-box result assertions."""
 
 
 def assert_observation(case, observed):
