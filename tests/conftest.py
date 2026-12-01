@@ -25,3 +25,17 @@ def app_runner():
     if not callable(fn):
         pytest.fail(f'Application adapter {endpoint} is not callable')
     return fn
+
+
+@pytest.fixture
+def ui_page(request):
+    """Optional Playwright browser page, only for UI/demo tests.
+
+    This does not affect the 80 application-adapter test cases.
+    """
+    import importlib.util
+    if not os.getenv('APP_URL'):
+        pytest.skip('UI tests need APP_URL and seeded test records')
+    if importlib.util.find_spec('pytest_playwright') is None:
+        pytest.skip('UI tests need pytest-playwright installed')
+    return request.getfixturevalue('page')
