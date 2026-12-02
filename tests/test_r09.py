@@ -4,7 +4,7 @@ Application-specific setup and observation must be supplied by the configured ad
 from common import assert_observation
 
 
-def test_tc27_r09(app_runner):
+def test_t2_27_r09(app_runner):
     """Admin records approved leave for a nurse covering a specific shift date."""
     case = {'test_id': 'TC27',
      'req_id': 'R09',
@@ -20,7 +20,7 @@ def test_tc27_r09(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc28_r09(app_runner):
+def test_t2_28_r09(app_runner):
     """Admin marks a staff member reserved for a specified shift period."""
     case = {'test_id': 'TC28',
      'req_id': 'R09',
@@ -34,7 +34,7 @@ def test_tc28_r09(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc29_r09(app_runner):
+def test_t2_29_r09(app_runner):
     """Generate a roster covering a nurse’s approved leave date."""
     case = {'test_id': 'TC29',
      'req_id': 'R09',
@@ -49,7 +49,7 @@ def test_tc29_r09(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc30_r09(app_runner):
+def test_t2_30_r09(app_runner):
     """View availability immediately before, during and after a dated leave period."""
     case = {'test_id': 'TC30',
      'req_id': 'R09',
@@ -65,7 +65,7 @@ def test_tc30_r09(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc31_r09(app_runner):
+def test_t2_31_r09(app_runner):
     """Attempt to record an unavailable period with an end date before its start date."""
     case = {   'test_id': 'TC31',
         'req_id': 'R09',
@@ -80,7 +80,7 @@ def test_tc31_r09(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc32_r09(app_runner):
+def test_t2_32_r09(app_runner):
     """Display availability when no staff are reserved or unavailable for the requested period."""
     case = {'test_id': 'TC32',
      'req_id': 'R09',
@@ -94,7 +94,7 @@ def test_tc32_r09(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc33_r09(app_runner):
+def test_t2_33_r09(app_runner):
     """Record overlapping approved leave periods, cancel one, then check the overlapping dates."""
     case = {'test_id': 'TC33',
      'req_id': 'R09',
@@ -112,7 +112,7 @@ def test_tc33_r09(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc34_r09(app_runner):
+def test_t2_34_r09(app_runner):
     """Record a one-day approved leave period where start and end dates are identical."""
     case = {'test_id': 'TC34',
      'req_id': 'R09',
@@ -126,7 +126,7 @@ def test_tc34_r09(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc35_r09(app_runner):
+def test_t2_35_r09(app_runner):
     """Attempt to save an unavailability record for a staff ID that is not registered."""
     case = {   'test_id': 'TC35',
         'req_id': 'R09',
@@ -142,7 +142,7 @@ def test_tc35_r09(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc36_r09(app_runner):
+def test_t2_36_r09(app_runner):
     """Record leave ending on one date and another leave period starting the following date."""
     case = {'test_id': 'TC36',
      'req_id': 'R09',
@@ -157,7 +157,7 @@ def test_tc36_r09(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc37_r09(app_runner):
+def test_t2_37_r09(app_runner):
     """Attempt to publish a roster that assigns a staff member during an approved leave period."""
     case = {'test_id': 'TC37',
      'req_id': 'R09',
@@ -174,7 +174,7 @@ def test_tc37_r09(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc38_r09(app_runner):
+def test_t2_38_r09(app_runner):
     """Attempt a roster assignment that overlaps the partial-day reserved time window for the same staff member."""
     case = {   'test_id': 'TC38',
         'req_id': 'R09',

@@ -4,7 +4,7 @@ Application-specific setup and observation must be supplied by the configured ad
 from common import assert_observation
 
 
-def test_tc13_r08(app_runner):
+def test_t2_13_r08(app_runner):
     """Generate a scheduling report for a selected published 7-day roster."""
     case = {'test_id': 'TC13',
      'req_id': 'R08',
@@ -18,7 +18,7 @@ def test_tc13_r08(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc14_r08(app_runner):
+def test_t2_14_r08(app_runner):
     """Generate a scheduling report for a selected published four-week roster."""
     case = {'test_id': 'TC14',
      'req_id': 'R08',
@@ -32,7 +32,7 @@ def test_tc14_r08(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc15_r08(app_runner):
+def test_t2_15_r08(app_runner):
     """Use two published roster periods with different staff assignments and generate the report for only one."""
     case = {'test_id': 'TC15',
      'req_id': 'R08',
@@ -47,7 +47,7 @@ def test_tc15_r08(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc16_r08(app_runner):
+def test_t2_16_r08(app_runner):
     """Generate a report for a selected period with no roster assignments."""
     case = {'test_id': 'TC16',
      'req_id': 'R08',
@@ -61,7 +61,7 @@ def test_tc16_r08(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc17_r08(app_runner):
+def test_t2_17_r08(app_runner):
     """Generate a report for a 7-day period where shifts exist on the first and last day."""
     case = {'test_id': 'TC17',
      'req_id': 'R08',
@@ -74,7 +74,7 @@ def test_tc17_r08(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc18_r08(app_runner):
+def test_t2_18_r08(app_runner):
     """Compare the generated report with a known 7-day roster covering two wards and multiple staff."""
     case = {   'test_id': 'TC18',
         'req_id': 'R08',
@@ -108,7 +108,7 @@ def test_tc18_r08(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc19_r08(app_runner):
+def test_t2_19_r08(app_runner):
     """Request a report with an invalid date range (end before start), where the report interface accepts date ranges."""
     case = {'test_id': 'TC19',
      'req_id': 'R08',
@@ -123,7 +123,7 @@ def test_tc19_r08(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc20_r08(app_runner):
+def test_t2_20_r08(app_runner):
     """Generate a weekly report for a roster period spanning December and January."""
     case = {'test_id': 'TC20',
      'req_id': 'R08',
@@ -137,7 +137,7 @@ def test_tc20_r08(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc21_r08(app_runner):
+def test_t2_21_r08(app_runner):
     """Request a report for a roster period that does not exist."""
     case = {'test_id': 'TC21',
      'req_id': 'R08',
@@ -151,7 +151,7 @@ def test_tc21_r08(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc22_r08(app_runner):
+def test_t2_22_r08(app_runner):
     """Generate a four-week scheduling report that includes February 29 in a leap year."""
     case = {'test_id': 'TC22',
      'req_id': 'R08',
@@ -165,7 +165,7 @@ def test_tc22_r08(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc23_r08(app_runner):
+def test_t2_23_r08(app_runner):
     """Attempt to generate a scheduling report without selecting a required roster or reporting period."""
     case = {'test_id': 'TC23',
      'req_id': 'R08',
@@ -180,7 +180,7 @@ def test_tc23_r08(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc24_r08(app_runner):
+def test_t2_24_r08(app_runner):
     """Administrator opens report screen, selects a published week (7–13 Dec), generates report and views it."""
     case = {   'test_id': 'TC24',
         'req_id': 'R08',
@@ -211,7 +211,7 @@ def test_tc24_r08(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc25_r08(app_runner):
+def test_t2_25_r08(app_runner):
     """Administrator changes report period from week to 28-day month/four-week roster and generates the new report."""
     case = {   'test_id': 'TC25',
         'req_id': 'R08',
@@ -243,7 +243,7 @@ def test_tc25_r08(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc26_r08(app_runner):
+def test_t2_26_r08(app_runner):
     """Request a calendar-month report for January (31 days), separate from a four-week (28-day) reporting horizon."""
     case = {   'test_id': 'TC26',
         'req_id': 'R08',

@@ -4,7 +4,7 @@ Application-specific setup and observation must be supplied by the configured ad
 from common import assert_observation
 
 
-def test_tc67_r19(app_runner):
+def test_t2_67_r19(app_runner):
     """Open ward resource visualisation for a shift with six scheduled nurses and two scheduled doctors."""
     case = {'test_id': 'TC67',
      'req_id': 'R19',
@@ -20,7 +20,7 @@ def test_tc67_r19(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc68_r19(app_runner):
+def test_t2_68_r19(app_runner):
     """Compare a ward view against a known roster with eight assigned staff and a required minimum of ten."""
     case = {'test_id': 'TC68',
      'req_id': 'R19',
@@ -38,7 +38,7 @@ def test_tc68_r19(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc69_r19(app_runner):
+def test_t2_69_r19(app_runner):
     """Open a ward view with ten assigned qualified staff against a requirement of ten for the selected shift."""
     case = {'test_id': 'TC69',
      'req_id': 'R19',
@@ -57,7 +57,7 @@ def test_tc69_r19(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc70_r19(app_runner):
+def test_t2_70_r19(app_runner):
     """Open a ward view with twelve assigned staff against a requirement of ten for the selected shift."""
     case = {'test_id': 'TC70',
      'req_id': 'R19',
@@ -76,7 +76,7 @@ def test_tc70_r19(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc71_r19(app_runner):
+def test_t2_71_r19(app_runner):
     """Switch the visualisation filter from ED to ICU for a period with different staffing values."""
     case = {'test_id': 'TC71',
      'req_id': 'R19',
@@ -90,7 +90,7 @@ def test_tc71_r19(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc72_r19(app_runner):
+def test_t2_72_r19(app_runner):
     """Open a ward resource view for a shift with no assigned staff."""
     case = {'test_id': 'TC72',
      'req_id': 'R19',
@@ -106,7 +106,7 @@ def test_tc72_r19(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc73_r19(app_runner):
+def test_t2_73_r19(app_runner):
     """Change two staff assignments from Ward A to Ward B in a draft roster for a specific shift and refresh both ward views."""
     case = {'test_id': 'TC73',
      'req_id': 'R19',
@@ -126,7 +126,7 @@ def test_tc73_r19(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc74_r19(app_runner):
+def test_t2_74_r19(app_runner):
     """Compare ward visualisations with a known test roster containing assigned and unavailable staff."""
     case = {'test_id': 'TC74',
      'req_id': 'R19',
@@ -146,7 +146,7 @@ def test_tc74_r19(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc75_r19(app_runner):
+def test_t2_75_r19(app_runner):
     """View a ward with exactly one required qualified staff member and exactly one assigned."""
     case = {'test_id': 'TC75',
      'req_id': 'R19',
@@ -163,7 +163,7 @@ def test_tc75_r19(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc76_r19(app_runner):
+def test_t2_76_r19(app_runner):
     """Request a resource visualisation for a nonexistent ward."""
     case = {'test_id': 'TC76',
      'req_id': 'R19',
@@ -177,7 +177,7 @@ def test_tc76_r19(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc77_r19(app_runner):
+def test_t2_77_r19(app_runner):
     """View the same ward immediately before and after a shift boundary when staffing levels change."""
     case = {'test_id': 'TC77',
      'req_id': 'R19',
@@ -195,7 +195,7 @@ def test_tc77_r19(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc78_r19(app_runner):
+def test_t2_78_r19(app_runner):
     """Try filtering a resource view to a date range where no roster exists."""
     case = {'test_id': 'TC78',
      'req_id': 'R19',
@@ -209,7 +209,7 @@ def test_tc78_r19(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc79_r19(app_runner):
+def test_t2_79_r19(app_runner):
     """Ward dashboard visualises ED staffing requirement versus rostered staff for a specific shift."""
     case = {'test_id': 'TC79',
      'req_id': 'R19',
@@ -231,7 +231,7 @@ def test_tc79_r19(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc80_r19(app_runner):
+def test_t2_80_r19(app_runner):
     """Change ward and shift filters; resource view should refresh rather than retain prior ward totals."""
     case = {'test_id': 'TC80',
      'req_id': 'R19',

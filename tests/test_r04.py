@@ -4,7 +4,7 @@ Application-specific setup and observation must be supplied by the configured ad
 from common import assert_observation
 
 
-def test_tc01_r04(app_runner):
+def test_t2_01_r04(app_runner):
     """View staff KPI totals for a nurse scheduled for six 7-hour morning shifts in the selected week."""
     case = {'test_id': 'TC01',
      'req_id': 'R04',
@@ -29,7 +29,7 @@ def test_tc01_r04(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc02_r04(app_runner):
+def test_t2_02_r04(app_runner):
     """Compare KPI hours for a staff member with a known roster containing two 7-hour morning shifts and one 11-hour night shift."""
     case = {'test_id': 'TC02',
      'req_id': 'R04',
@@ -49,7 +49,7 @@ def test_tc02_r04(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc03_r04(app_runner):
+def test_t2_03_r04(app_runner):
     """View KPIs for a staff member with no rostered shifts in the selected period."""
     case = {'test_id': 'TC03',
      'req_id': 'R04',
@@ -62,7 +62,7 @@ def test_tc03_r04(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc04_r04(app_runner):
+def test_t2_04_r04(app_runner):
     """Display a nurse rostered exactly 42 hours in one week with the configured nurse weekly limit set to 42 hours."""
     case = {'test_id': 'TC04',
      'req_id': 'R04',
@@ -76,7 +76,7 @@ def test_tc04_r04(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc05_r04(app_runner):
+def test_t2_05_r04(app_runner):
     """Attempt to add a shift that would exceed the configured weekly limit for a nurse (42 hours in this test configuration)."""
     case = {'test_id': 'TC05',
      'req_id': 'R04',
@@ -94,7 +94,7 @@ def test_tc05_r04(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc06_r04(app_runner):
+def test_t2_06_r04(app_runner):
     """View staff member with two on-call duties recorded in the selected roster period."""
     case = {'test_id': 'TC06',
      'req_id': 'R04',
@@ -107,7 +107,7 @@ def test_tc06_r04(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc07_r04(app_runner):
+def test_t2_07_r04(app_runner):
     """Change a draft staff assignment from an 11-hour night shift to a 7-hour morning shift, then reopen KPIs for the same period."""
     case = {'test_id': 'TC07',
      'req_id': 'R04',
@@ -125,7 +125,7 @@ def test_tc07_r04(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc08_r04(app_runner):
+def test_t2_08_r04(app_runner):
     """View a 42-hour nurse roster split across the last day of one week and the first day of the next."""
     case = {   'test_id': 'TC08',
         'req_id': 'R04',
@@ -142,7 +142,7 @@ def test_tc08_r04(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc09_r04(app_runner):
+def test_t2_09_r04(app_runner):
     """Request staff KPIs using a staff ID that does not exist."""
     case = {'test_id': 'TC09',
      'req_id': 'R04',
@@ -156,7 +156,7 @@ def test_tc09_r04(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc10_r04(app_runner):
+def test_t2_10_r04(app_runner):
     """View an 11-hour night shift crossing midnight at the end of the selected week."""
     case = {   'test_id': 'TC10',
         'req_id': 'R04',
@@ -176,7 +176,7 @@ def test_tc10_r04(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc11_r04(app_runner):
+def test_t2_11_r04(app_runner):
     """Try to enter a negative on-call duty count or negative working hours through an available staff/roster input."""
     case = {'test_id': 'TC11',
      'req_id': 'R04',
@@ -190,7 +190,7 @@ def test_tc11_r04(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc12_r04(app_runner):
+def test_t2_12_r04(app_runner):
     """Configure a different role with 36-hour weekly limit; assign 35 hours and attempt a further 7-hour shift."""
     case = {'test_id': 'TC12',
      'req_id': 'R04',

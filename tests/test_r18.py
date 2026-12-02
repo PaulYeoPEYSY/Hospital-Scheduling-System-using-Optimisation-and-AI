@@ -4,7 +4,7 @@ Application-specific setup and observation must be supplied by the configured ad
 from common import assert_observation
 
 
-def test_tc53_r18(app_runner):
+def test_t2_53_r18(app_runner):
     """Open workload graph for a nurse with three configured 7-hour morning shifts in a selected week."""
     case = {'test_id': 'TC53',
      'req_id': 'R18',
@@ -26,7 +26,7 @@ def test_tc53_r18(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc54_r18(app_runner):
+def test_t2_54_r18(app_runner):
     """Display utilisation for 21 scheduled hours against a configured 42-hour weekly capacity."""
     case = {'test_id': 'TC54',
      'req_id': 'R18',
@@ -41,7 +41,7 @@ def test_tc54_r18(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc55_r18(app_runner):
+def test_t2_55_r18(app_runner):
     """Open workload graph for a staff member with no shifts in the selected period."""
     case = {'test_id': 'TC55',
      'req_id': 'R18',
@@ -54,7 +54,7 @@ def test_tc55_r18(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc56_r18(app_runner):
+def test_t2_56_r18(app_runner):
     """Display a 42-hour weekly workload against a configured nurse capacity of 42 hours."""
     case = {'test_id': 'TC56',
      'req_id': 'R18',
@@ -67,7 +67,7 @@ def test_tc56_r18(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc57_r18(app_runner):
+def test_t2_57_r18(app_runner):
     """Inspect a previously imported/recorded workload of 49 hours with a configured 42-hour capacity."""
     case = {'test_id': 'TC57',
      'req_id': 'R18',
@@ -87,7 +87,7 @@ def test_tc57_r18(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc58_r18(app_runner):
+def test_t2_58_r18(app_runner):
     """Change workload graph filter from one staff member to another with different rostered hours."""
     case = {'test_id': 'TC58',
      'req_id': 'R18',
@@ -101,7 +101,7 @@ def test_tc58_r18(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc59_r18(app_runner):
+def test_t2_59_r18(app_runner):
     """Change workload graph period from one week to another with different assigned shifts."""
     case = {'test_id': 'TC59',
      'req_id': 'R18',
@@ -115,7 +115,7 @@ def test_tc59_r18(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc60_r18(app_runner):
+def test_t2_60_r18(app_runner):
     """Remove one 7-hour shift from a 28-hour draft roster and refresh the workload graph."""
     case = {'test_id': 'TC60',
      'req_id': 'R18',
@@ -128,7 +128,7 @@ def test_tc60_r18(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc61_r18(app_runner):
+def test_t2_61_r18(app_runner):
     """Select a 7-day graph period that straddles two months."""
     case = {'test_id': 'TC61',
      'req_id': 'R18',
@@ -148,7 +148,7 @@ def test_tc61_r18(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc62_r18(app_runner):
+def test_t2_62_r18(app_runner):
     """Apply an invalid reporting date range to the graph, if custom start and end dates are supported."""
     case = {'test_id': 'TC62',
      'req_id': 'R18',
@@ -163,7 +163,7 @@ def test_tc62_r18(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc63_r18(app_runner):
+def test_t2_63_r18(app_runner):
     """View graph data where scheduled hours are exactly 0 with a configured positive capacity."""
     case = {'test_id': 'TC63',
      'req_id': 'R18',
@@ -178,7 +178,7 @@ def test_tc63_r18(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc64_r18(app_runner):
+def test_t2_64_r18(app_runner):
     """Request a staff workload graph for a nonexistent or inaccessible staff record."""
     case = {'test_id': 'TC64',
      'req_id': 'R18',
@@ -191,7 +191,7 @@ def test_tc64_r18(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc65_r18(app_runner):
+def test_t2_65_r18(app_runner):
     """Workload chart filters to a second staff member and refreshes plotted hours."""
     case = {'test_id': 'TC65',
      'req_id': 'R18',
@@ -208,7 +208,7 @@ def test_tc65_r18(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc66_r18(app_runner):
+def test_t2_66_r18(app_runner):
     """Workload chart for an employee without assignments shows zero-valued data or clear empty-state."""
     case = {   'test_id': 'TC66',
         'req_id': 'R18',

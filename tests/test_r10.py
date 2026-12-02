@@ -4,7 +4,7 @@ Application-specific setup and observation must be supplied by the configured ad
 from common import assert_observation
 
 
-def test_tc39_r10(app_runner):
+def test_t2_39_r10(app_runner):
     """Open the cross-ward availability view while Ward B has three available staff in the selected shift."""
     case = {   'test_id': 'TC39',
         'req_id': 'R10',
@@ -40,7 +40,7 @@ def test_tc39_r10(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc40_r10(app_runner):
+def test_t2_40_r10(app_runner):
     """Select a shift during which a Ward B nurse is on approved leave."""
     case = {'test_id': 'TC40',
      'req_id': 'R10',
@@ -58,7 +58,7 @@ def test_tc40_r10(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc41_r10(app_runner):
+def test_t2_41_r10(app_runner):
     """Filter a cross-ward view for ICU-qualified nurses while other available nurses lack the required qualification."""
     case = {'test_id': 'TC41',
      'req_id': 'R10',
@@ -83,7 +83,7 @@ def test_tc41_r10(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc42_r10(app_runner):
+def test_t2_42_r10(app_runner):
     """View cross-ward availability for a nurse whose additional assignment would breach their configured weekly-hours limit."""
     case = {'test_id': 'TC42',
      'req_id': 'R10',
@@ -106,7 +106,7 @@ def test_tc42_r10(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc43_r10(app_runner):
+def test_t2_43_r10(app_runner):
     """Request available staff for a shift with no eligible staff in other wards."""
     case = {'test_id': 'TC43',
      'req_id': 'R10',
@@ -119,7 +119,7 @@ def test_tc43_r10(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc44_r10(app_runner):
+def test_t2_44_r10(app_runner):
     """Select Ward B in the cross-ward availability view with staff in Wards A, B and C."""
     case = {'test_id': 'TC44',
      'req_id': 'R10',
@@ -136,7 +136,7 @@ def test_tc44_r10(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc45_r10(app_runner):
+def test_t2_45_r10(app_runner):
     """Check whether transferring the last required qualified nurse from Ward B would take Ward B below its minimum shift coverage."""
     case = {'test_id': 'TC45',
      'req_id': 'R10',
@@ -156,7 +156,7 @@ def test_tc45_r10(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc46_r10(app_runner):
+def test_t2_46_r10(app_runner):
     """Assign a previously available nurse to a conflicting shift, then refresh the cross-ward view."""
     case = {'test_id': 'TC46',
      'req_id': 'R10',
@@ -174,7 +174,7 @@ def test_tc46_r10(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc47_r10(app_runner):
+def test_t2_47_r10(app_runner):
     """Check cross-ward availability for a staff member whose previous shift ends exactly at the configurable minimum rest boundary."""
     case = {   'test_id': 'TC47',
         'req_id': 'R10',
@@ -198,7 +198,7 @@ def test_tc47_r10(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc48_r10(app_runner):
+def test_t2_48_r10(app_runner):
     """Select an invalid/nonexistent target ward in the cross-ward availability interface, if direct ward selection is supported."""
     case = {'test_id': 'TC48',
      'req_id': 'R10',
@@ -212,7 +212,7 @@ def test_tc48_r10(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc49_r10(app_runner):
+def test_t2_49_r10(app_runner):
     """Check a nurse assigned to a shift that ends at the requested shift's start time."""
     case = {'test_id': 'TC49',
      'req_id': 'R10',
@@ -231,7 +231,7 @@ def test_tc49_r10(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc50_r10(app_runner):
+def test_t2_50_r10(app_runner):
     """Check staff already reserved for the requested shift in another ward."""
     case = {'test_id': 'TC50',
      'req_id': 'R10',
@@ -250,7 +250,7 @@ def test_tc50_r10(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc51_r10(app_runner):
+def test_t2_51_r10(app_runner):
     """Administrator opens cross-ward availability view for ED morning shift; one of three source-ward candidates is eligible."""
     case = {'test_id': 'TC51',
      'req_id': 'R10',
@@ -289,7 +289,7 @@ def test_tc51_r10(app_runner):
     assert_observation(case, observed)
 
 
-def test_tc52_r10(app_runner):
+def test_t2_52_r10(app_runner):
     """Administrator selects a shift with no eligible staff in another ward."""
     case = {'test_id': 'TC52',
      'req_id': 'R10',
